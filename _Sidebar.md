@@ -1,7 +1,7 @@
 ## 文档列表
 
 - **[项目概览](home)**
-- **[安装](install.md)**
+- **[安装](install)**
 - **[快速开始](quick-start)**
 - **[添加命令](add-command)**
 - **[添加命令组](add-group)**
