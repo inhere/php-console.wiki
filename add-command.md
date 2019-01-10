@@ -30,7 +30,7 @@ $app->command('demo2', function (Input $in, Output $out) {
 ]);
 ```
 
-### 2. 独立命令
+### 独立命令 - 继承Command
 
 通过继承 `Inhere\Console\Command` 添加独立命令
 
