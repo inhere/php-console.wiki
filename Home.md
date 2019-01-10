@@ -6,6 +6,10 @@
 
 简洁、功能全面的php命令行应用库。提供控制台参数解析, 命令运行，颜色风格输出, 用户信息交互, 特殊格式信息显示。
 
+## 命令行预览
+
+![app-command-list](https://raw.githubusercontent.com/inhere/php-console/master/docs/screenshots/app-command-list.png)
+
 ## 文档列表
 
 - **[功能概览](overview)**
