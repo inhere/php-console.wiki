@@ -62,7 +62,9 @@ $first = $input->getFirstArg(); // 'arg0'
 $status = $input->get('status', 'default value'); // '2'
 ```
 
-## 获取解析后的选项信息
+## 获取选项信息
+
+获取解析后的选项信息
 
 - 没有值的选项，将设置默认值为 `bool(true)`
 - 短选项不仅仅只是以一个 `-` 开头，而且名称 **只能是一个字符**
