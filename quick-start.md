@@ -31,6 +31,6 @@ $app->run();
 
 然后在命令行里执行 `php examples/app`, 立即就可以看到如下输出了:
 
-!['app-command-list'](https://github.com/inhere/php-console/blob/master/docs/screenshots/app-command-list.png)
+!['app-command-list'](https://raw.githubusercontent.com/inhere/php-console/master/docs/screenshots/app-command-list.png)
 
 > `Alone Commands` 中的 demo 就是我们上面添加的命令
