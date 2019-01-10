@@ -1,6 +1,7 @@
 ## 文档列表
 
-- **[项目概览](home)**
+- **[文档首页](home)**
+- **[功能概览](overview)**
 - **[安装](install)**
 - **[快速开始](quick-start)**
 - **[添加命令](add-command)**
