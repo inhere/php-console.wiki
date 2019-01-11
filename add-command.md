@@ -25,7 +25,7 @@ $app->command('demo2', function (Input $in, Output $out) {
 
     $out->info('hello, this is a test command: ' . $cmd);
 }, [ // 使用数组可以配置更多信息
-	'aliases' => ['alias-name'],
+	'aliases' => ['alias-name'], // 配置别名
 	'description' => 'this is message for the command',
 ]);
 ```
@@ -71,3 +71,17 @@ class TestCommand extends Command
 
 注释中的 `@usage @arguments @options @example` 在使用 帮助命令时，会被解析并显示出来
 
+## 设置命令别名
+
+- 在添加命令时，通过 `$options` 设置命令别名
+- 在你的命令类里面添加 `aliases()` 方法，返回别名
+
+```php
+    /**
+     * @return array
+     */
+    public static function aliases(): array
+    {
+        return ['alias1', 'alias2'];
+    }
+```
