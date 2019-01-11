@@ -3,7 +3,7 @@
 - **[文档首页](home)**
 - **[功能概览](overview)**
 - **[安装](install)**
-- **[快速开始](quick-start)**
+- **[创建应用](quick-start)**
 - **[添加命令](add-command)**
 - **[添加命令组](add-group)**
 - **[注册命令](register-command)**
