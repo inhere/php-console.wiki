@@ -1,7 +1,6 @@
+## 创建命令行应用
 
-## 快速开始
-
-如下，新建一个入口文件。 就可以开始使用了
+如下，新建一个命令行入口文件。 就可以开始使用了
 
 ```php
 // file: examples/app
@@ -17,7 +16,7 @@ $output = new Output;
 // 通常无需传入 $input $output ，会自动创建
 $app = new \Inhere\Console\Application($meta, $input, $output);
 
-// add command routes
+// 注册命令
 $app->command('demo', function (Input $in, Output $out) {
     $cmd = $in->getCommand();
 
@@ -34,3 +33,18 @@ $app->run();
 !['app-command-list'](https://raw.githubusercontent.com/inhere/php-console/master/docs/screenshots/app-command-list.png)
 
 > `Alone Commands` 中的 demo 就是我们上面添加的命令
+
+## 全局命令和选项
+
+### 全局命令
+
+- `help` 显示应用或命令的帮助信息。 `help COMMAND` 可以显示指定命令的帮助信息
+- `list` 列出所有可用命令，不传入任何命令时，默认执行它。
+- `version` 显示当前console应用的版本信息
+
+### 全局选项
+
+- `-h, --help` 显示应用或命令的帮助信息
+- `--debug` 设置日志错误报告级别
+- `-v, --version` 显示当前console应用的版本信息
+
