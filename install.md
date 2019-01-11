@@ -11,8 +11,8 @@ composer require inhere/console
 编辑 `composer.json`，在 `require` 添加
 
 ```
-"inhere/console": "^3.0", // 指定稳定版 > 7.1
-"inhere/console": "^2.0", // 指定稳定版本 > 7.0
+"inhere/console": "^3.0", // 指定稳定版 php > 7.1
+"inhere/console": "^2.0", // 指定稳定版本 php > 7.0
 "inhere/console": "dev-master", // latest code
 // "inhere/console": "^1.0", // for php5, php > 5.6
 ```
