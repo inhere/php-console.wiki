@@ -2,6 +2,8 @@
 
 > 协程运行需要 swoole 4+ 支持
 
+通过设置属性 `protected static $coroutine` 可以启用swoole协程来运行命令
+
 ```php
 <?php
 /**
@@ -53,3 +55,4 @@ class CorCommand extends Command
 }
 ```
 
+> 执行时，会自动检查是否支持协程，不支持的环境将会自动退回普通方式执行。
