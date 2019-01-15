@@ -10,12 +10,12 @@
 - **[错误/异常捕获](error-handle)**
 - **[输入对象](input-instance)**
 - **[输出对象](output-instance)**
-- **[格式化输出](format-output)**
-- **[进度动态输出](process-output)**
-- **[用户交互](user-interactive)**
 
 ### 高级专题
 
+- **[格式化输出](format-output)**
+- **[进度动态输出](process-output)**
+- **[用户交互](user-interactive)**
 - **[扩展工具](extra-tools)**
 - **[像symfony一样配置command](like-sf-command)**
 - **[协程运行command - 需要swoole](run-in-coroutine)**
