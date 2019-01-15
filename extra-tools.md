@@ -2,10 +2,22 @@
 
 ## 打包Phar
 
-内置Phar工具类，可以方便的将应用打包成`phar`文件。便于分发和使用
+内置Phar工具类，可以方便的将应用打包成`phar`文件，便于分发和使用
 
-- 支持配置文件和目录筛选，可以自定义要打包的目录，文件等。具体请查看项目下的 `phar.buil.inc` 配置文件
-- 运行示例中的命令 `php examples/app phar:pack`, 会将此console库打包成一个`app.phar`
+- 支持配置文件和目录筛选，可以自定义要打包的目录，文件等。
+- 更多可配置项请查看项目下的 `phar.buil.inc` 配置文件
+
+将内置的 `PharController::class` 注册添加到你的cli应用即可以使用了。
+
+```php
+use Inhere\Console\BuiltIn\PharController;
+
+// ...
+
+$app->addController(PharController::class);
+```
+
+> 运行示例中的命令 `php examples/app phar:pack`, 会将此console库打包成一个`app.phar`
 
 ## 命令行文件下载
 
