@@ -18,6 +18,6 @@
 - **[用户交互](user-interactive)**
 - **[扩展工具](extra-tools)**
 - **[像symfony一样配置command](like-sf-command)**
-- **[协程运行command - 需要swoole](run-in-coroutine)**
+- **[协程运行command](run-in-coroutine)**
 - **[更多功能说明](more-features)**
 
