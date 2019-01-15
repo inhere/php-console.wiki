@@ -13,4 +13,11 @@
 - **[格式化输出](format-output)**
 - **[进度动态输出](process-output)**
 - **[用户交互](user-interactive)**
+
+### 高级专题
+
 - **[扩展工具](extra-tools)**
+- **[像symfony一样配置command](like-sf-command)**
+- **[协程运行command - 需要swoole](run-in-coroutine)**
+- **[更多功能说明](more-features)**
+
