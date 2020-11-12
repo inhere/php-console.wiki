@@ -49,7 +49,15 @@ class HomeController extends Controller
 
 ### 效果预览
 
+查看命令组帮助： `php examples/app home`
+
 ![group-command-list](https://raw.githubusercontent.com/inhere/php-console/master/docs/screenshots/group-command-list.png)
+
+查看子命令帮助
+
+当使用 `php examples/app home:test -h` 时，可以查看到关于 `HomeController::testCommand` 更详细的信息
+
+![group-command-list](https://raw.githubusercontent.com/inhere/php-console/master/docs/screenshots/command-help.png)
 
 ## 设置别名
 
@@ -121,14 +129,6 @@ class HomeController extends Controller
 如上，就可以给命令组里每个子命令添加配置信息(描述、参数、选项等)
 
 ## 一些说明
-
-### 命令别名
-
-### 查看命令帮助
-
-当使用 `php examples/app home:test -h` 时，可以查看到关于 `HomeController::testCommand` 更详细的信息
-
-![group-command-list](https://raw.githubusercontent.com/inhere/php-console/master/docs/screenshots/command-help.png)
 
 
 更多请查看 `examples` 目录中的示例代码和在目录下运行示例 `php examples/app home` 来查看效果
