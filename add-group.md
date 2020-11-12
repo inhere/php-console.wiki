@@ -47,6 +47,8 @@ class HomeController extends Controller
 }
 ```
 
+### 效果预览
+
 ![group-command-list](https://raw.githubusercontent.com/inhere/php-console/master/docs/screenshots/group-command-list.png)
 
 ## 设置别名
