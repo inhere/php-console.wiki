@@ -70,3 +70,21 @@ class TestCommand extends Command
 ```
 
 注释中的 `@usage @arguments @options @example` 在使用 帮助命令时，会被解析并显示出来
+
+## 执行命令
+
+```bash
+$ php example/app test
+hello, this in Inhere\Console\Examples\Command\TestCommand::execute
+```
+
+## 命令帮助
+
+```bash
+$ php example/app test -h
+```
+
+![](https://github.com/inhere/php-console/blob/master/docs/screenshots/alone-command-help.jpg)
+
+
+
