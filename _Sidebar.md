@@ -21,3 +21,20 @@
 - **[协程运行command](run-in-coroutine)**
 - **[更多功能说明](more-features)**
 
+---------
+
+### V4版本使用
+
+- **[v4版本说明](v4-readme)**
+- **[v3升级到v4](v3-upgrade-to-v4)**
+
+### V3版本使用
+
+- **[v3版本说明](v3-readme)**
+
+---------
+
+### 其他
+
+- **[主版本更新记录](major-version-changelog)**
+
