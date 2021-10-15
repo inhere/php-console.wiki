@@ -11,8 +11,11 @@
 - **[注册命令](register-command)**
 - **[错误/异常捕获](error-handle)**
 
-### 进阶说明
+---------
 
+### 进阶学习
+
+- **[应用对象](application-instance)**
 - **[输入对象](input-instance)**
 - **[输出对象](output-instance)**
 
