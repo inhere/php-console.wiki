@@ -11,8 +11,6 @@
 - **[注册命令](register-command)**
 - **[错误/异常捕获](error-handle)**
 
----------
-
 ### 进阶学习
 
 - **[应用对象](application-instance)**
@@ -28,8 +26,6 @@
 - **[协程运行command](run-in-coroutine)**
 - **[更多功能说明](more-features)**
 
----------
-
 ### V4版本使用
 
 - **[v4版本说明](v4-readme)**
@@ -42,8 +38,6 @@
 - **[v3版本说明](v3-readme)**
 - **[输入对象](input-instance)**
 - **[像symfony一样配置command](like-sf-command)**
-
----------
 
 ### 其他
 
