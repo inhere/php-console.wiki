@@ -4,10 +4,9 @@
 
 - **[文档首页](home)**
 - **[功能概览](overview)**
-- **[安装](install)**
+- **[安装包](install)**
 - **[创建应用](quick-start)**
-- **[添加命令](add-command)**
-- **[添加命令组](add-group)**
+- **[创建命令/组](create-command-and-group)**
 - **[注册命令](register-command)**
 - **[错误/异常捕获](error-handle)**
 
@@ -40,8 +39,8 @@
 ### V3版本使用
 
 - **[v3版本说明](v3-readme)**
-- **[添加命令](v3-create-command)**
-- **[添加命令组](v3-create-group)**
+- **[创建命令](add-command)**
+- **[创建命令组](add-group)**
 - **[输入对象](input-instance)**
 - **[像symfony一样配置command](like-sf-command)**
 
