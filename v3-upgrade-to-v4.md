@@ -4,7 +4,9 @@
 
 大部分都是兼容的，唯有选项参数的解析、绑定变动较大。之前获取输入参数、选项都是通过 Input 对象，v4 重构了选项参数的解析。
 
+- 废弃了之前的 `InputDefinition` 对象
 - 提供了新的 `FlagsParser` 对象来解析和管理输入的选项参数。
+- 使用上更加简单易用，
 - 方法注释的 `@options` `@arguments` 功能增强；
   - 支持设置数据类型，不设置默认为 `string`
   - 支持设置是否必须 `required`
@@ -12,7 +14,7 @@
   - 输入的值在解析绑定时就已经根据设置的类型自动格式化了
   - 不在需要原来的通过 `input->getXXXOpt()` 等各种手动格式化类型的方法
 
-v4示例：
+v4示例 - 通过注释绑定选项参数：
 
 ```php
 
@@ -39,5 +41,38 @@ v4示例：
         $nextNum  = $fs->getOpt('next', 3); // will get int value
 
         $output->colored('Cron Expression: ' . $expr);
+    }
+```
+
+v4示例 - 通过注释绑定选项参数：
+
+```php
+
+    /**
+     * Configure command
+     */
+    protected function configure(): void
+    {
+        // 在独立命令里
+        // $fs = $this->getFlags();
+        // 在group的子命令里
+        $fs = $this->getActionFlags();
+
+        $fs->addArg('topic', 'The language/topic for search. eg: go, php, java, lua, python, js ...');
+        $fs->addArg('question', 'The question search.');
+
+        $fs->addOpt('search', 's', 'search by the keywords');
+        // $fs->addOpt('T', 't', 'query');
+
+        $fs->setMoreHelp(<<<HELP
+<b>Special pages</b>
+There are several special pages that are not cheat sheets. Their names start with colon and have special meaning.
+
+.... ...
+HELP
+        );
+        $fs->setExampleHelp([
+            '{fullCmd} go reverse list'
+        ]);
     }
 ```
