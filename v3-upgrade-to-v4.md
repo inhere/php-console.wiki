@@ -49,9 +49,9 @@ v4示例 - 通过注释绑定选项参数：
 ```php
 
     /**
-     * Configure command
+     * Configure for the subcommand `some`
      */
-    protected function configure(): void
+    protected function someConfigure(): void
     {
         // 在独立命令里
         // $fs = $this->getFlags();
