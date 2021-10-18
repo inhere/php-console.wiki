@@ -42,7 +42,7 @@
 - **[创建命令](add-command)**
 - **[创建命令组](add-group)**
 - **[输入对象](input-instance)**
-- **[像symfony一样配置command](like-sf-command)**
+- **[像symfony一样配置命令](like-sf-command)**
 
 ### 其他
 
