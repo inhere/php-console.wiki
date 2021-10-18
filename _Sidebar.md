@@ -24,7 +24,7 @@
 - **[事件监听](listen-event)**
 - **[调试应用](debug-application)**
 - **[扩展工具](extra-tools)**
-- **[协程运行command](run-in-coroutine)**
+- **[协程运行](run-in-coroutine)**
 - **[更多功能说明](more-features)**
 
 ### V4版本使用
