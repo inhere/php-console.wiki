@@ -1,6 +1,6 @@
 # 创建独立命令
 
-使用之前的示例：
+使用之前的代码示例，来自我的项目 [inhere/kite](https://github.com/inhere/kite)
 
 ```php
 <?php declare(strict_types=1);
