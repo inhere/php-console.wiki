@@ -13,7 +13,7 @@
 ### 进阶学习
 
 - **[应用对象](application-instance)**
-- **[输入对象](input-instance)**
+- **[输入对象](v4-input-instance)**
 - **[输出对象](output-instance)**
 
 ### 高级专题
