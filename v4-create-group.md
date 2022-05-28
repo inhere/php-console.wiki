@@ -1,5 +1,8 @@
 # 创建命令组
 
+通过 Controller 形式可以简单快速的组织一组相关命令。
+
+## 代码示例
 
 先看一个代码示例，来自我的项目 [inhere/kite](https://github.com/inhere/kite)
 
@@ -120,3 +123,17 @@ class GitController extends Controller
     }
 }
 ```
+
+## 运行命令
+
+
+> TIP: 创建好命令后需要注册到Application, 请继续看 **[注册命令](register-command)** 章节
+
+运行 `git log` 即会调用 `GitController::logMethod()`:
+
+```shell
+./bin/myapp.php git log
+```
+
+
+
