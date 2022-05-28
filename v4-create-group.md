@@ -85,7 +85,7 @@ class GitController extends Controller
      *  maxCommit       int;Max display how many commits;;15
      *
      * @options
-     *  --abbrev-commit     Only display the abbrev commit ID
+     *  --abbrev-commit     bool;Only display the abbrev commit ID
      *  --exclude           Exclude contains given sub-string. multi by comma split.
      *  --file              Export changelog message to file
      *  --format            The git log option `--pretty` value.
@@ -124,16 +124,52 @@ class GitController extends Controller
 }
 ```
 
+## 绑定选项参数
+
+可以观察到上面 `logCommand` 示例的注释是有一定格式的。
+
+```php
+
+    /**
+     * display recently git commits information by `git log`
+     *
+     * @arguments
+     *  maxCommit       int;Max display how many commits;;15
+     *
+     * @options
+     *  --abbrev-commit     bool;Only display the abbrev commit ID
+     *  --exclude           Exclude contains given sub-string. multi by comma split.
+     *  --file              Export changelog message to file
+     *  --format            The git log option `--pretty` value.
+     *                      can be one of oneline, short, medium, full, fuller, reference, email, raw, format:<string> and tformat:<string>.
+     *  --max-commit        int;Max display how many commits
+     *  --no-color          bool;Dont use color render git output
+     *  --no-merges         bool;No contains merge request logs
+     *
+     * @param FlagsParser $fs
+     * @param Output $output
+     */
+```
+
+跟独立命令一样，命令组里的子命令也可以通过方法注释快速绑定命令选项和参数
+
+- `@arguments` 后面的即是命令参数
+- `@options` 后面的即是命令选项
+
+
 ## 运行命令
 
 
 > TIP: 创建好命令后需要注册到Application, 请继续看 **[注册命令](register-command)** 章节
 
-运行 `git log` 即会调用 `GitController::logMethod()`:
+运行 `git log` 即会调用 `GitController::logCommand()`:
 
 ```shell
 ./bin/myapp.php git log
+# 添加选项和参数
+./bin/myapp.php git log --abbrev-commit 5
 ```
 
+> 注意运行命令应当遵循通用的Linux命令调用格式：`BIN CMD --OPTIONS ARGUMENTS`
 
 
