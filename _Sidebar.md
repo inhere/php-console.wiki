@@ -6,11 +6,10 @@
 - **[功能概览](overview)**
 - **[安装包](install)**
 - **[创建应用](quick-start)**
-- **[创建命令/组](create-command-and-group)**
-  - **[创建命令](v4-create-command)**
-  - **[创建命令组](v4-create-group)**
+- **[控制台命令说明](about-console-command)**
+- **[创建命令](v4-create-command)**
+- **[创建命令组](v4-create-group)**
 - **[注册命令](register-command)**
-- **[错误/异常捕获](error-handle)**
 
 ### 进阶学习
 
@@ -18,6 +17,7 @@
 - **[输入对象](v4-input-instance)**
 - **[输出对象](output-instance)**
 - **[FlagParser对象](v4-flag-parser-instance)**
+- **[错误/异常捕获](error-handle)**
 
 ### 高级专题
 
