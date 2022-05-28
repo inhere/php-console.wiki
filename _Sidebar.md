@@ -4,12 +4,12 @@
 
 - **[文档首页](home)**
 - **[功能概览](overview)**
-- **[安装包](install)**
-- **[创建应用](quick-start)**
+- **[安装console包](install)**
+- **[创建console应用](quick-start)**
 - **[控制台命令说明](about-console-command)**
-- **[创建命令](v4-create-command)**
+- **[创建独立命令](v4-create-command)**
 - **[创建命令组](v4-create-group)**
-- **[注册命令](register-command)**
+- **[注册命令到应用](register-command)**
 
 ### 进阶学习
 
