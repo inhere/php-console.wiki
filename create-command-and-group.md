@@ -68,10 +68,10 @@ class MarkdownCommand extends Command
 
 **更多使用和编写说明请查看 [创建命令](v4-create-command)**
 
-> TIP: 创建好命令后需要注册到Application, 请继续看注册命令章节
+> TIP: 创建好命令后需要注册到Application, 请继续看 **[注册命令](register-command)** 章节
 
 ## 编写命令组
 
 **更多使用和编写说明请查看 [创建命令组](v4-create-group)**
 
-> TIP: 创建好命令后需要注册到Application, 请继续看注册命令章节
+> TIP: 创建好命令后需要注册到Application, 请继续看 **[注册命令](register-command)** 章节
