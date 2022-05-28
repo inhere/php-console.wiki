@@ -1,10 +1,10 @@
 # 创建命令组
 
-通过 Controller 形式可以简单快速的组织一组相关命令。
+通过 Controller 形式可以简单快速的组织一组相关命令。在v4版本，命令组同样进行了增强，可以支持嵌入独立命令当做子命令
 
 ## 代码示例
 
-先看一个代码示例，来自我的项目 [inhere/kite](https://github.com/inhere/kite)
+先看一个代码示例片段，来自我的工具应用项目 [inhere/kite](https://github.com/inhere/kite)
 
 ```php
 <?php declare(strict_types=1);
@@ -85,14 +85,14 @@ class GitController extends Controller
      *  maxCommit       int;Max display how many commits;;15
      *
      * @options
-     *  --abbrev-commit     bool;Only display the abbrev commit ID
-     *  --exclude           Exclude contains given sub-string. multi by comma split.
-     *  --file              Export changelog message to file
-     *  --format            The git log option `--pretty` value.
-     *                      can be one of oneline, short, medium, full, fuller, reference, email, raw, format:<string> and tformat:<string>.
-     *  --max-commit        int;Max display how many commits
-     *  --no-color          bool;Dont use color render git output
-     *  --no-merges         bool;No contains merge request logs
+     *  --ac, --abbrev-commit     bool;Only display the abbrev commit ID
+     *  --exclude                 Exclude contains given sub-string. multi by comma split.
+     *  --file                    Export changelog message to file
+     *  --format                  The git log option `--pretty` value.
+     *                            can be one of oneline, short, medium, full, fuller, reference, email, raw, format:<string> and tformat:<string>.
+     *  --mc, --max-commit        int;Max display how many commits
+     *  --nc, --no-color          bool;Dont use color render git output
+     *  --nm, --no-merges         bool;No contains merge request logs
      *
      * @param FlagsParser $fs
      * @param Output $output
@@ -126,32 +126,20 @@ class GitController extends Controller
 
 > TIP: 创建好命令后需要注册到 Application 才能运行, 请看 **[注册命令](register-command)** 章节
 
+## 编写命令组说明
+
+- 必须继承基础类 `Inhere\Console\Controller`
+- `$name` 命令组名称，必须且不能为空
+- `$desc` 命令组描述说明
+- 所有公开的且符合 `{name}Command` 格式的方法都是命令组的子命令
+
+命令渲染效果 `kite git -h`：
+
+<img width="801" alt="image" src="https://user-images.githubusercontent.com/5302062/170835485-f6f16cd5-58c6-4f90-a07a-576d3ebf07c7.png">
+
 ## 绑定选项参数
 
-可以观察到上面 `logCommand` 示例的注释是有一定格式的。
-
-```php
-
-    /**
-     * display recently git commits information by `git log`
-     *
-     * @arguments
-     *  maxCommit       int;Max display how many commits;;15
-     *
-     * @options
-     *  --abbrev-commit     bool;Only display the abbrev commit ID
-     *  --exclude           Exclude contains given sub-string. multi by comma split.
-     *  --file              Export changelog message to file
-     *  --format            The git log option `--pretty` value.
-     *                      can be one of oneline, short, medium, full, fuller, reference, email, raw, format:<string> and tformat:<string>.
-     *  --max-commit        int;Max display how many commits
-     *  --no-color          bool;Dont use color render git output
-     *  --no-merges         bool;No contains merge request logs
-     *
-     * @param FlagsParser $fs
-     * @param Output $output
-     */
-```
+可以观察到上面示例的 `logCommand` 方法注释是有一定格式的。
 
 跟独立命令一样，命令组里的子命令也可以通过方法注释快速绑定命令选项和参数，运行时console会自动解析并绑定到当前命令
 
@@ -173,13 +161,13 @@ class GitController extends Controller
 
 ## 运行命令
 
-运行 `ENTRY git log` 即会调用 `GitController::logCommand()`:
+运行 `kite git log` 即会调用 `GitController::logCommand()`:
 
 ```shell
-./bin/myapp.php git log
+kite git log
 # 添加选项和参数
-./bin/myapp.php git log 2
-./bin/myapp.php git log --abbrev-commit 5
+kite git log 2
+kite git log --abbrev-commit 5
 ```
 
 > 注意运行命令应当遵循通用的Linux命令调用格式：`ENTRY CMD --OPTIONS ARGUMENTS`
@@ -188,5 +176,69 @@ class GitController extends Controller
 
 ![image](https://user-images.githubusercontent.com/5302062/170825756-ba77e6e9-7116-4f5f-831a-f6a56cd62c37.png)
 
+## 设置命令组别名
 
+跟独立命令类似，通过 `aliases()` 方法可以设置当前命令组的别名
+
+```php
+
+    /**
+     * @return string[]
+     */
+    public static function aliases(): array
+    {
+        return ['g'];
+    }
+```
+
+设置别名后，通过别名 `kite g` 也可以访问执行命令组。
+
+
+## 设置子命令的别名
+
+命令组里还可以通过 `commandAliases` 给内部的子命令添加别名，方便使用。
+
+如下所示，添加别名后 `kite git l` 就相当于执行 `kite git log`
+
+```php
+    protected static function commandAliases(): array
+    {
+        return [
+            'changelog'    => ['chlog', 'clog', 'cl'],
+            'log'          => ['l', 'lg'],
+        ];
+    }
+```
+
+## 设置命令组的选项
+
+在命令组里，我们还可以直接给命令组绑定选项设置。
+
+```php
+    /**
+     * @return string[]
+     */
+    protected function getOptions(): array
+    {
+        return [
+            '--try,--dry-run' => 'bool;Dry-run the workflow, dont real execute',
+            '-y, --yes'       => 'bool;Direct execution without confirmation',
+            '-w, --workdir'   => 'The command work dir, default is current dir.',
+        ];
+    }
+```
+
+使用时注意，命令组的选项应当跟随命令组。例如
+
+```shell
+kite git --workdir another/dir log 2
+```
+
+> 默认是查看当前目录的git log, 加上命令组选项 `--workdir another/dir` 则会在 `another/dir` 执行 `git log` 命令
+
+## 更多有用的方法
+
+- `protected function annotationVars(): array` 继承此方法可以添加自定义的帮助信息变量，可以在命令注释里使用
+- `protected function beforeExecute(): bool` 将会在每个子命令执行前调用
+- 更多请查看命令的父类 `Inhere\Console\Handler\AbstractHandler` 拥有的方法
 
