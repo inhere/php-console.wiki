@@ -14,6 +14,12 @@ CMD --OPTIONS ARGUMENTS
 CMD SUB --OPTIONS ARGUMENTS
 ```
 
+### php-console
+
+php-console 包即是一个可以方便构建复杂且多级的控制台应用库。
+
+> 如果你只想构建一个简单的命令可以使用我的 [php-toolkit/pflag](https://github.com/php-toolkit/pflag/blob/main/README.zh-CN.md) 库, php-console 是基于它构建复杂应用的。
+
 ## 命令选项和参数
 
 ### 命令行选项
@@ -29,8 +35,6 @@ CMD SUB --OPTIONS ARGUMENTS
 - 不能满足选项的都认作参数
 - 支持绑定命名参数
 - 支持定义数组参数
-
-> 如果你只想构建一个简单的命令可以使用我的 [php-toolkit/pflag](https://github.com/php-toolkit/pflag/blob/main/README.zh-CN.md) 库, php-console 是基于它构建复杂应用的。
 
 ## 独立命令和命令组
 
