@@ -30,6 +30,8 @@ CMD SUB --OPTIONS ARGUMENTS
 - 支持绑定命名参数
 - 支持定义数组参数
 
+> 如果你只想构建一个简单的命令可以使用我的 [php-toolkit/pflag](https://github.com/php-toolkit/pflag/blob/main/README.zh-CN.md) 库, php-console 是基于它构建复杂应用的。
+
 ## 独立命令和命令组
 
 console 包支持使用 controller 形式简单快速的组织一组命令。也支持使用 command 形式构建每个独立命令。
