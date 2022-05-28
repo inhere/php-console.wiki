@@ -124,6 +124,8 @@ class GitController extends Controller
 }
 ```
 
+> TIP: 创建好命令后需要注册到 Application 才能运行, 请看 **[注册命令](register-command)** 章节
+
 ## 绑定选项参数
 
 可以观察到上面 `logCommand` 示例的注释是有一定格式的。
@@ -151,25 +153,40 @@ class GitController extends Controller
      */
 ```
 
-跟独立命令一样，命令组里的子命令也可以通过方法注释快速绑定命令选项和参数
+跟独立命令一样，命令组里的子命令也可以通过方法注释快速绑定命令选项和参数，运行时console会自动解析并绑定到当前命令
 
 - `@arguments` 后面的即是命令参数
 - `@options` 后面的即是命令选项
+  - 注意选项名和后面的设置描述需间隔一定距离
+  - 规则以分号 `;` 分割每个部分 (完整规则：`type;desc;required;default;shorts`)
+  - 默认是 string 类型，可以忽略
 
+> 选项参数解析使用的 [php-toolkit/pflag](https://github.com/php-toolkit/pflag/blob/main/README.zh-CN.md) 更多说明可以点击查看
+
+### 查看帮助
+
+我们可以使用 `-h` 选项查看添加选项后效果
+
+执行 `./bin/myapp.php git log -h`:
+
+![image](https://user-images.githubusercontent.com/5302062/170825671-6e954897-e752-43f8-a7e2-348aa8c886a4.png)
 
 ## 运行命令
 
-
-> TIP: 创建好命令后需要注册到Application, 请继续看 **[注册命令](register-command)** 章节
-
-运行 `git log` 即会调用 `GitController::logCommand()`:
+运行 `ENTRY git log` 即会调用 `GitController::logCommand()`:
 
 ```shell
 ./bin/myapp.php git log
 # 添加选项和参数
+./bin/myapp.php git log 2
 ./bin/myapp.php git log --abbrev-commit 5
 ```
 
-> 注意运行命令应当遵循通用的Linux命令调用格式：`BIN CMD --OPTIONS ARGUMENTS`
+> 注意运行命令应当遵循通用的Linux命令调用格式：`ENTRY CMD --OPTIONS ARGUMENTS`
+
+运行效果：
+
+![image](https://user-images.githubusercontent.com/5302062/170825756-ba77e6e9-7116-4f5f-831a-f6a56cd62c37.png)
+
 
 
