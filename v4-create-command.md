@@ -80,6 +80,10 @@ class EnvCommand extends Command
 - `$name` 命令名称，必须且不能为空
 - `$desc` 命令描述说明
 
+命令渲染效果 `kite env -h`：
+
+<img width="689" alt="image" src="https://user-images.githubusercontent.com/5302062/170834933-aeb14fbf-5e8a-4724-a51c-5b8d91712344.png">
+
 ## 绑定选项参数
 
 命令可以通过方法注释快速绑定命令选项和参数，运行时console会自动解析并绑定到当前命令
@@ -91,6 +95,26 @@ class EnvCommand extends Command
   - 默认是 string 类型，可以忽略
 
 > 选项参数解析使用的 [php-toolkit/pflag](https://github.com/php-toolkit/pflag/blob/main/README.zh-CN.md) 更多说明可以点击查看
+
+### 对象方式配置命令
+
+除了使用注释快速的绑定选项、参数，也可以使用 `FlagsParser` 来绑定命令的选项、参数
+
+```php
+    /**
+     * @param FlagsParser $fs
+     *
+     * @return void
+     */
+    protected function configFlags(FlagsParser $fs): void
+    {
+        $fs->addOptByRule('update, up', 'bool;update linux command docs to latest');
+        $fs->addOptByRule('init, i', 'bool;update linux command docs to latest');
+        $fs->addOptByRule('search, s', 'string;input keywords for search');
+
+        $fs->addArg('keywords', 'the keywords for search or show docs', 'string');
+    }
+```
 
 ## 设置命令别名
 
@@ -107,7 +131,7 @@ class EnvCommand extends Command
     }
 ```
 
-设置别名后，通过别名也可以访问执行命令 `kite md`，如下：
+设置别名后，通过别名也可以访问执行命令。如下 `kite md`：
 
 <img width="425" alt="image" src="https://user-images.githubusercontent.com/5302062/170834022-7f4e644e-6d59-40ac-8176-7fd0faf53428.png">
 
