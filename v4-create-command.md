@@ -1,68 +1,84 @@
 # 创建独立命令
 
+新版本命令更加的灵活和易用
+
+- 支持通过注释编写选项、参数绑定
+  - 编写规则简单，功能更强
+- 支持设置选项、参数的数据类型
+- 选项支持设置多个别名 eg: `-n, --nm, --no-merges`
+- 命令也支持添加子命令，且不限制层级
 
 ## 代码示例
 
-使用之前的代码示例，来自我的项目 [inhere/kite](https://github.com/inhere/kite)
+使用之前的代码示例，来自我的工具应用项目 [inhere/kite](https://github.com/inhere/kite)
 
 ```php
 <?php declare(strict_types=1);
+/**
+ * This file is part of Kite.
+ *
+ * @link     https://github.com/inhere/kite
+ * @author   https://github.com/inhere
+ * @license  MIT
+ */
 
 namespace Inhere\Kite\Console\Command;
 
 use Inhere\Console\Command;
 use Inhere\Console\IO\Input;
 use Inhere\Console\IO\Output;
-use Inhere\Kite\Component\CliMarkdown;
-use Toolkit\Cli\Color;
-use function file_get_contents;
+use Toolkit\Stdlib\OS;
+use function is_scalar;
 
 /**
- * Class MarkdownCommand
+ * Class DemoCommand
  */
-class MarkdownCommand extends Command
+class EnvCommand extends Command
 {
-    /** @var string  */
-    protected static $name = 'markdown';
+    protected static string $name = 'env';
+
+    protected static string $desc = 'print system ENV information';
 
     /**
-     * @var string
-     */
-    protected static $description = 'render markdown file on terminal';
-
-    /**
-     * @return string[]
-     */
-    public static function aliases(): array
-    {
-        return ['md', 'mkdown'];
-    }
-
-    /**
+     * print system ENV information
+     *
+     * @options
+     *  --format              Format the env value
+     *  --match-value         bool;Match ENV value by keywords. default is match key.
+     *  --split               Split the env value by given char. eg ':' ','
+     *  -s, --search          The keywords for search ENV information
+     *
      * @arguments
-     *   mdfile     string;The markdown file path;required
+     *  name        The name in the ENV or keywords for search ENV keys
      *
      * @param  Input $input
      * @param  Output $output
      */
     protected function execute(Input $input, Output $output)
     {
-        $filename = $this->flags->getArg('mdfile');
+        $keywords = $this->flags->getOpt('search');
+        
+        $name = $this->flags->getFirstArg();
+        if (!$name && !$keywords) {
+            // env | grep XXX
+            $output->aList($_SERVER, 'ENV Information', ['ucFirst' => false]);
+            return;
+        }
 
-        $text = file_get_contents($filename);
-
-        // parse content
-        $md  = new CliMarkdown();
-        $doc = $md->parse($text);
-        $doc = Color::parseTag(rtrim($doc));
-
-        // $output->colored("Document for the #$nameString");
-        $output->writeRaw($doc);
+        $output->info("do something ...");
     }
 }
 ```
 
-> TIP: 创建好命令后需要注册到Application, 请继续看 **[注册命令](register-command)** 章节
+> TIP: 创建好命令后需要注册到 Application, 请看 **[注册命令](register-command)** 章节
+
+## 编写命令说明
+
+- 必须继承基础类 `Inhere\Console\Command`
+- 必须实现父类的抽象方法 `execute(Input $input, Output $output)`
+  - 命令的主体逻辑就在这个方法编写
+- `$name` 命令名称，必须且不能为空
+- `$desc` 命令描述说明
 
 ## 绑定选项参数
 
@@ -76,6 +92,24 @@ class MarkdownCommand extends Command
 
 > 选项参数解析使用的 [php-toolkit/pflag](https://github.com/php-toolkit/pflag/blob/main/README.zh-CN.md) 更多说明可以点击查看
 
+## 设置命令别名
+
+通过 `aliases()` 方法可以设置当前命令的别名
+
+```php
+
+    /**
+     * @return string[]
+     */
+    public static function aliases(): array
+    {
+        return ['md', 'mkdown'];
+    }
+```
+
+设置别名后，通过别名也可以访问执行命令 `kite md`，如下：
+
+<img width="425" alt="image" src="https://user-images.githubusercontent.com/5302062/170834022-7f4e644e-6d59-40ac-8176-7fd0faf53428.png">
 
 ## 绑定子命令
 
@@ -93,4 +127,20 @@ v4 版本之后，独立命令也可以通过 `subCommands` 绑定子级命令�
         ];
     }
 ```
+
+查看效果：
+
+> 来自 inhere/kite: `kite tool -h`
+
+<img width="673" alt="image" src="https://user-images.githubusercontent.com/5302062/170834111-b29e5e6f-8a19-40c4-95f7-c1bdc91bb41f.png">
+
+## 更多有用的方法
+
+- `public static function isEnabled(): bool` 使用此方法，可以禁用当前命令
+- `protected function configFlags(FlagsParser $fs): void` 使用此方法，通过`FlagsParser`对象来配置命令的选项和参数
+- `protected function annotationVars(): array` 继承此方法可以添加自定义的帮助信息变量，可以在命令注释里使用
+- `protected function beforeExecute(): bool` 将会在命令执行前调用
+- 更多请查看命令的父类 `Inhere\Console\Handler\AbstractHandler` 拥有的方法
+
+
 
