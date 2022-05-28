@@ -36,7 +36,7 @@
 - **[FlagParser对象](v4-flag-parser-instance)**
 - **[输入对象](v4-input-instance)**
 
-### V3版本使用
+### V3版本使用(不再维护)
 
 - **[v3版本说明](v3-readme)**
 - **[创建命令](add-command)**
