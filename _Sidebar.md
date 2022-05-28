@@ -9,7 +9,6 @@
 - **[创建命令/组](create-command-and-group)**
   - **[创建命令](v4-create-command)**
   - **[创建命令组](v4-create-group)**
-- **[输入对象](v4-input-instance)**
 - **[注册命令](register-command)**
 - **[错误/异常捕获](error-handle)**
 
