@@ -1,5 +1,8 @@
 # 创建独立命令
 
+
+## 代码示例
+
 使用之前的代码示例，来自我的项目 [inhere/kite](https://github.com/inhere/kite)
 
 ```php
@@ -58,3 +61,23 @@ class MarkdownCommand extends Command
     }
 }
 ```
+
+> TIP: 创建好命令后需要注册到Application, 请继续看 **[注册命令](register-command)** 章节
+
+## 绑定子命令
+
+v4 版本之后，独立命令也可以通过 `subCommands` 绑定子级命令，并且支持多个层级。可以实现类似于 `git remote add` 这样的多层级命令
+
+> 代码示例来自 [inhere/kite...ToolCommand.php](https://github.com/inhere/kite/blob/master/app/Console/Command/ToolCommand.php)
+
+```php
+
+    protected function subCommands(): array
+    {
+        return [
+            OpenCmd::class,
+            LnCommand::class,
+        ];
+    }
+```
+
