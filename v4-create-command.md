@@ -84,8 +84,11 @@ class EnvCommand extends Command
 
 <img width="689" alt="image" src="https://user-images.githubusercontent.com/5302062/170834933-aeb14fbf-5e8a-4724-a51c-5b8d91712344.png">
 
+> 注意运行命令应当遵循通用的Linux命令调用格式：`ENTRY CMD --OPTIONS ARGUMENTS`
+
 ## 绑定选项参数
 
+可以观察到上面示例的 `execute` 方法注释是有一定格式的。
 命令可以通过方法注释快速绑定命令选项和参数，运行时console会自动解析并绑定到当前命令
 
 - `@arguments` 后面的即是命令参数
