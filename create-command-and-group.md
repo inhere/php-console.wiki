@@ -1,5 +1,7 @@
 # 编写命令和命令组
 
+console 支持使用 controller 形式简单快速的组织一组命令。也支持使用 command 形式构建每个独立命令。
+
 ## 编写独立命令
 
 使用注释tag可以方便快速的定义命令的选项和参数
@@ -69,3 +71,5 @@ class MarkdownCommand extends Command
 ## 编写命令组
 
 **更多使用和编写说明请查看 [创建命令组](v4-create-group)**
+
+> 创建好命令后需要注册到Application, 请继续看注册命令章节
