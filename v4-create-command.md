@@ -111,10 +111,13 @@ class EnvCommand extends Command
      */
     protected function configFlags(FlagsParser $fs): void
     {
+        // 绑定选项
         $fs->addOptByRule('update, up', 'bool;update linux command docs to latest');
         $fs->addOptByRule('init, i', 'bool;update linux command docs to latest');
         $fs->addOptByRule('search, s', 'string;input keywords for search');
 
+        // 绑定参数
+        // - 这里没有设置必须 可以不传，获取到就是空string
         $fs->addArg('keywords', 'the keywords for search or show docs', 'string');
     }
 ```
