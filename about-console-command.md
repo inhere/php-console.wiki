@@ -5,13 +5,13 @@
 简单的如 `ls, grep` 等，是个独立的小命令，可以有选项参数
 
 ```shell
-CMD --OPTIONS ARGUMENTS
+CMD [--OPTIONS] [ARGUMENTS]
 ```
 
 复杂一些的可以有子命令，且子命令可以有多级，如 `git, composer`
 
 ```shell
-CMD SUB --OPTIONS ARGUMENTS
+CMD SUB [--OPTIONS] [ARGUMENTS]
 ```
 
 ### php-console
@@ -19,6 +19,22 @@ CMD SUB --OPTIONS ARGUMENTS
 php-console 包即是一个可以方便构建复杂且多级的控制台应用库。
 
 > 如果你只想构建一个简单的命令可以使用我的 [php-toolkit/pflag](https://github.com/php-toolkit/pflag/blob/main/README.zh-CN.md) 库, php-console 是基于它构建复杂应用的。
+
+执行命令始终遵循如下格式：
+
+```shell
+ENTRY CMD [--OPTIONS] [ARGUMENTS]
+# 多级子命令
+ENTRY CMD [--OPTIONS] SUB [--OPTIONS] [ARGUMENTS]
+```
+
+- `ENTRY` 是应用入口文件 eg: `./bin/app.php` 
+  - 加了 shebang `#!/usr/bin/env php` 后可以省略 php 后缀
+- `CMD` 是注册到console应用的命令名称
+- `[--OPTIONS]` 是前面命令的选项设置，以 `-` 开头，它是可选的根据命令的设置而不同
+- `[ARGUMENTS]` 则是解析完选项之后留下的参数，同样是可选的
+  - 参数通常是根据位置获取值的，例如 `[tom john]` -> `Arg(0)=tom`
+  - 在console里可以给参数命名，内部会自动按位置绑定到对应名称
 
 ## 命令选项和参数
 
