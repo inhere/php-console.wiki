@@ -9,13 +9,11 @@
 
 ## 命令行预览
 
-![app-command-list](https://raw.githubusercontent.com/inhere/php-console/3.x/docs/screenshots/app-command-list.png)
+![image](https://user-images.githubusercontent.com/5302062/170853959-43708873-a9bf-49d4-b9a8-95f100de820b.png)
 
 ### 快速开始
 
 - **[功能概览](overview)**
-- **[安装包](install)**
+- **[安装console包](install)**
 - **[创建应用](quick-start)**
-- **[创建命令/组](create-command-and-group)**
-- **[注册命令](register-command)**
-- **[错误/异常捕获](error-handle)**
+- 更多请点击侧边栏查看
