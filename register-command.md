@@ -23,3 +23,14 @@ $app->registerCommands('App\\Console\\Command', dirname(__DIR__) . '/Commands');
 // 命令组
 $app->registerGroups('App\\Console\\Controller', dirname(__DIR__) . '/Controllers');
 ```
+
+## 运行应用
+
+注册好之后，通过终端运行 `php path/to/entry.php -h` 即可查看注册的命令
+
+
+> 这里是运行的 console 自带的示例应用 `php examples/app -h`
+
+![image](https://user-images.githubusercontent.com/5302062/170853683-db4e5e22-f83d-493a-a333-2d2784c60ca1.png)
+
+
