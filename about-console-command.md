@@ -30,7 +30,8 @@ ENTRY CMD [--OPTIONS] SUB [--OPTIONS] [ARGUMENTS]
 
 - `ENTRY` 是应用入口文件 eg: `./bin/app.php` 
   - 加了 shebang `#!/usr/bin/env php` 后可以省略 php 后缀
-- `CMD` 是注册到console应用的命令名称
+- `CMD` 是注册到console应用的命令名称，是必须的
+  - 就像web应用的路由path一样,通过它确认要执行哪个命令
 - `[--OPTIONS]` 是前面命令的选项设置，以 `-` 开头，它是可选的根据命令的设置而不同
 - `[ARGUMENTS]` 则是解析完选项之后留下的参数，同样是可选的
   - 参数通常是根据位置获取值的，例如 `[tom john]` -> `Arg(0)=tom`
